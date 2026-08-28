@@ -59,3 +59,20 @@ python src/pipeline.py --input data/abstracts.csv --output output/results.json
     }
   }
 ]
+
+Future Improvements
+This pipeline is intentionally lightweight, but several extensions could enhance its robustness, scalability, and applicability to real scientific text‑processing workflows:
+
+Integrate spaCy or SciSpaCy NER - Replace keyword‑based entity extraction with biomedical NER models to improve recall and precision for gene, disease, and protein mentions.
+
+Add support for GO and UMLS ontologies - Extend ontology mapping beyond MeSH to include Gene Ontology (GO) terms and UMLS Concept Unique Identifiers (CUIs), enabling richer semantic annotation.
+
+Implement unit tests (pytest) - Add tests for text cleaning, entity extraction, and ontology mapping to ensure reproducibility and maintainability as the pipeline evolves.
+
+Add structured logging - Introduce Python’s logging module to track pipeline execution, flag unexpected input formats, and support debugging in production environments.
+
+Containerise the pipeline with Docker - Provide a Dockerfile to allow users to run the pipeline in a consistent environment, improving portability and simplifying deployment.
+
+Add command‑line argument validation - Improve robustness by validating file paths, checking input formats, and providing clearer error messages.
+
+Support batch processing and parallelisation - Extend the pipeline to handle large corpora efficiently using multiprocessing or job‑queue logic.
