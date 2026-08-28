@@ -4,6 +4,9 @@ This is a Python-based pipeline for cleaning scientific text, extracting biologi
 
 It is designed as an example of scientific data engineering work relevant to AI/NLP workflows.
 
+## Project Overview
+This project implements a reproducible scientific text‑processing pipeline designed for lightweight ontology‑linked entity extraction. The workflow loads raw scientific abstracts, performs text normalisation, identifies biological terms using curated keyword lists, and maps these entities to MeSH ontology identifiers. The pipeline outputs structured JSON suitable for downstream AI/NLP workflows, data engineering tasks, or integration into larger scientific information‑retrieval systems.
+
 ## Features include:
 
 - Loading scientific abstracts from CSV file
@@ -18,3 +21,41 @@ It is designed as an example of scientific data engineering work relevant to AI/
 
 ```bash
 python src/pipeline.py --input data/abstracts.csv --output output/results.json
+
+## Sample Output
+[
+  {
+    "abstract_id": "PMID12345",
+    "cleaned_text": "alzheimer disease is associated with amyloid beta accumulation",
+    "entities": [
+      "alzheimer disease",
+      "amyloid beta"
+    ],
+    "ontology_mappings": {
+      "alzheimer disease": "MESH:D000544",
+      "amyloid beta": "MESH:D000073"
+    }
+  },
+  {
+    "abstract_id": "PMID12346",
+    "cleaned_text": "parkinson disease involves degeneration of dopaminergic neurons",
+    "entities": [
+      "parkinson disease"
+    ],
+    "ontology_mappings": {
+      "parkinson disease": "MESH:D010300"
+    }
+  },
+  {
+    "abstract_id": "PMID12347",
+    "cleaned_text": "apoe and tau proteins are studied in dementia research",
+    "entities": [
+      "tau",
+      "apoe"
+    ],
+    "ontology_mappings": {
+      "tau": "MESH:D013695",
+      "apoe": "MESH:D000695"
+    }
+  }
+]
