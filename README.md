@@ -61,6 +61,3 @@ python src/pipeline.py --input data/abstracts.csv --output output/results.json
 ]
 
 
-Add command‑line argument validation - Improve robustness by validating file paths, checking input formats, and providing clearer error messages.
-
-Support batch processing and parallelisation - Extend the pipeline to handle large corpora efficiently using multiprocessing or job‑queue logic.
