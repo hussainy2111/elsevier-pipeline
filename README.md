@@ -60,8 +60,7 @@ python src/pipeline.py --input data/abstracts.csv --output output/results.json
   }
 ]
 
-Future Improvements
-This pipeline is intentionally lightweight, but several extensions could enhance its robustness, scalability, and applicability to real scientific text‑processing workflows:
+## Future Improvements
 
 Integrate spaCy or SciSpaCy NER - Replace keyword‑based entity extraction with biomedical NER models to improve recall and precision for gene, disease, and protein mentions.
 
